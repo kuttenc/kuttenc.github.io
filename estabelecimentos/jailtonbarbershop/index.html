@@ -60,7 +60,44 @@ input:focus,select:focus{outline:2px solid #efbd7280;border-color:var(--ouro)}
 .aviso.erro{display:block;background:#3a2421;border:1px solid #85503f}
 .pés{margin-top:26px;text-align:center;color:var(--apago);font-size:12px}
 .pés a{color:var(--apago)}
-@media (max-width:560px){.cabeca{padding:32px 16px 24px}main{padding:0 12px 44px}section{margin-top:14px;padding:17px;border-radius:15px}.acoes a{flex:1 1 130px;text-align:center}.item{align-items:flex-start}.galeria{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}}
+body.chat-aberto{overflow:hidden}
+.chat-abrir{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:12px 18px;border:1px solid #efbd7280;border-radius:999px;background:linear-gradient(135deg,rgba(239,189,114,.96),rgba(198,108,72,.96));color:#151d23;box-shadow:0 12px 36px #0007,0 0 0 5px #efbd7214;font:750 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.chat-abrir:hover{transform:translateY(-2px);box-shadow:0 16px 42px #0008,0 0 0 7px #efbd721c}
+.chat-abrir svg{width:22px;height:22px;flex:none}
+.chat-modal{width:min(430px,calc(100vw - 24px));max-width:min(430px,calc(100vw - 24px));height:min(740px,calc(100dvh - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:hidden;border:1px solid #efbd7259;border-radius:24px;background:rgba(17,28,36,.78);color:var(--texto);box-shadow:0 28px 90px #000a;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.chat-modal::backdrop{background:rgba(4,10,14,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.chat-modal[open]{display:flex;flex-direction:column;animation:chat-entrar .22s ease-out}
+@keyframes chat-entrar{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.chat-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 16px 14px;border-bottom:1px solid #ffffff16;background:linear-gradient(135deg,rgba(38,56,68,.88),rgba(24,38,48,.72))}
+.chat-identidade{display:flex;align-items:center;gap:11px;min-width:0}
+.chat-avatar{display:grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid #efbd7270;border-radius:15px;background:linear-gradient(145deg,#efbd72,#c66c48);color:#172029;font-size:20px;font-weight:850;box-shadow:0 7px 20px #0004}
+.chat-topo h2{margin:0;color:var(--texto);font-size:16px;line-height:1.25;letter-spacing:0}
+.chat-topo p{display:flex;align-items:center;gap:6px;max-width:270px;margin:4px 0 0;overflow:hidden;color:var(--apago);font-size:11px;line-height:1.3;text-overflow:ellipsis;white-space:nowrap}
+.chat-online{width:7px;height:7px;border-radius:50%;background:#68d5a7;box-shadow:0 0 0 3px #68d5a719}
+.chat-fechar{display:grid;place-items:center;width:36px;height:36px;flex:none;padding:0;border:1px solid #ffffff1c;border-radius:12px;background:#ffffff0b;color:var(--apago);cursor:pointer}
+.chat-fechar:hover{color:#fff;background:#ffffff16}
+.chat-fechar svg{width:18px;height:18px}
+.chat-mensagens{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:18px 15px 24px;scrollbar-width:thin;scrollbar-color:#efbd7259 transparent}
+.chat-linha{display:flex;margin:0 0 10px}
+.chat-linha.cliente{justify-content:flex-end}
+.chat-balao{max-width:89%;padding:11px 13px;border:1px solid #ffffff14;border-radius:16px 16px 16px 5px;background:rgba(38,55,67,.9);box-shadow:0 8px 20px #0002;font-size:14px;line-height:1.5;white-space:pre-line}
+.chat-linha.cliente .chat-balao{border-color:#68b79a40;border-radius:16px 16px 5px 16px;background:rgba(43,109,89,.92)}
+.chat-opcoes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 15px 28px}
+.chat-opcao{min-height:42px;padding:10px 13px;border:1px solid #efbd7257;border-radius:13px;background:rgba(30,46,57,.9);color:var(--texto);font:650 13px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.chat-opcao:hover{border-color:var(--ouro);background:rgba(58,50,37,.92);transform:translateY(-1px)}
+.chat-opcao:disabled{opacity:.45;cursor:wait;transform:none}
+.chat-opcao.principal{width:100%;border-color:transparent;background:linear-gradient(135deg,#efbd72,#d58b5e);color:#172029;font-weight:800;text-align:center}
+.chat-formulario{width:calc(100% - 28px);margin:0 0 16px 28px;padding:13px;border:1px solid #ffffff18;border-radius:16px 16px 16px 5px;background:rgba(10,20,27,.55)}
+.chat-formulario label{display:block;margin-bottom:10px;color:var(--apago);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.chat-formulario input{width:100%;min-height:43px;margin-top:5px;padding:10px 11px;border:1px solid #3b515f;border-radius:11px;background:rgba(9,17,23,.72);color:var(--texto);font:14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.chat-formulario input:focus{outline:2px solid #efbd724d;border-color:var(--ouro)}
+.chat-formulario button{width:100%;min-height:44px;margin-top:2px;border:0;border-radius:11px;background:linear-gradient(135deg,#efbd72,#c66c48);color:#172029;font:800 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer}
+.chat-formulario button:disabled{opacity:.5;cursor:wait}
+.chat-erro{margin:0 0 13px 28px;padding:10px 12px;border:1px solid #c8765f55;border-radius:12px;background:rgba(82,40,32,.72);color:#ffc7b6;font-size:13px;line-height:1.45}
+.chat-resumo{margin:0 0 13px 28px;padding:12px 13px;border:1px solid #68d5a73d;border-radius:14px;background:rgba(25,67,55,.72);font-size:12px;line-height:1.6;color:#ccebdd}
+.chat-resumo b{color:#fff}
+.chat-rodape{flex:none;padding:10px 14px calc(11px + env(safe-area-inset-bottom));border-top:1px solid #ffffff12;background:rgba(9,17,23,.42);color:var(--apago);font-size:10px;line-height:1.35;text-align:center}
+@media (max-width:560px){.cabeca{padding:32px 16px 24px}main{padding:0 12px 44px}section{margin-top:14px;padding:17px;border-radius:15px}.acoes a{flex:1 1 130px;text-align:center}.item{align-items:flex-start}.galeria{grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}.chat-abrir{right:14px;bottom:max(14px,env(safe-area-inset-bottom));min-height:50px;padding:11px 15px}.chat-modal{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:20px}.chat-topo{padding:13px 13px 12px}.chat-mensagens{padding:15px 12px 20px}.chat-balao{font-size:13px}.chat-opcoes{margin-left:24px}.chat-formulario{width:calc(100% - 24px);margin-left:24px}.chat-erro,.chat-resumo{margin-left:24px}}
 </style>
 </head>
 <body style="--fundo-sazonal:url(&quot;https://kuttenc.github.io/estabelecimentos/jailtonbarbershop/fundos/natal-2026.webp&quot;)" data-fundo-inicio="2026-11-29" data-fundo-fim="2026-12-25">
@@ -141,12 +178,12 @@ input:focus,select:focus{outline:2px solid #efbd7280;border-color:var(--ouro)}
 <div class="item"><div><b>Selage</b></div><span>R$ 90,00 · 50 min</span></div></section>
   
   <section><h2>Horários de atendimento</h2><div class="hora"><b>domingo</b><span>fechado</span></div>
-<div class="hora"><b>segunda</b><span>10:00 às 19:00 · almoço 13:00–14:00</span></div>
-<div class="hora"><b>terça</b><span>10:00 às 19:00 · almoço 13:00–14:00</span></div>
-<div class="hora"><b>quarta</b><span>10:00 às 19:00 · almoço 13:00–14:00</span></div>
-<div class="hora"><b>quinta</b><span>10:00 às 19:00 · almoço 13:00–14:00</span></div>
-<div class="hora"><b>sexta</b><span>10:00 às 19:00 · almoço 13:00–14:00</span></div>
-<div class="hora"><b>sábado</b><span>10:00 às 19:00 · almoço 13:00–14:00</span></div></section>
+<div class="hora"><b>segunda</b><span>11:00 às 19:00 · almoço 13:00–14:00</span></div>
+<div class="hora"><b>terça</b><span>11:00 às 19:00 · almoço 13:00–14:00</span></div>
+<div class="hora"><b>quarta</b><span>11:00 às 19:00 · almoço 13:00–14:00</span></div>
+<div class="hora"><b>quinta</b><span>11:00 às 19:00 · almoço 13:00–14:00</span></div>
+<div class="hora"><b>sexta</b><span>11:00 às 19:00 · almoço 13:00–14:00</span></div>
+<div class="hora"><b>sábado</b><span>11:00 às 19:00 · almoço 13:00–14:00</span></div></section>
   <section><h2>Formas de pagamento</h2><p class="mini">Pergunte no balcão as formas aceitas.</p></section>
   
   <section><h2>Fotos</h2><div class="galeria"><figure><img src="fotos/jailton-20261129-01.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure><figure><img src="fotos/jailton-20261129-02.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure><figure><img src="fotos/jailton-20261129-03.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure><figure><img src="fotos/jailton-20261129-04.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure><figure><img src="fotos/jailton-20261129-05.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure><figure><img src="fotos/jailton-20261129-06.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure><figure><img src="fotos/jailton-20261129-07.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure><figure><img src="fotos/jailton-20261129-08.jpg" alt="Foto do Jailtonbarbershop" loading="lazy"><figcaption>Foto do Jailtonbarbershop</figcaption></figure></div></section>
@@ -154,7 +191,25 @@ input:focus,select:focus{outline:2px solid #efbd7280;border-color:var(--ouro)}
 
   <p class="pés">Jailtonbarbershop · atualizado em 29/11/2026 às 21:32</p>
 </main>
-<script id="dados" type="application/json">{"telefone":"5512988169073","nome":"Jailtonbarbershop","slug":"jailtonbarbershop","url":"https://kuttenc.github.io/estabelecimentos/jailtonbarbershop","endereco":"R. Hilario Crisólogo De Matos, 523 - Praia de Boiçucanga, São Sebastião - SP, 11618-080","cidade":"","uf":"","cep":"","telefone_publico":"5512988169073","mostra_barbeiro":true,"aceita_agendamento":true,"aviso_publico":"","fundo_sazonal":{"fim":"2026-12-25","inicio":"2026-11-29","arquivo":"fundos/natal-2026.webp"},"atualizado_em":"29/11/2026 às 21:32","servicos":[{"nome":"Barba","preco":40,"duracao_min":60,"descricao":""},{"nome":"Barbeoterapia. Lipeza de pele","preco":90,"duracao_min":60,"descricao":""},{"nome":"Corte","preco":60,"duracao_min":60,"descricao":""},{"nome":"Corte & Barba","preco":80,"duracao_min":60,"descricao":""},{"nome":"Nevou","preco":200,"duracao_min":120,"descricao":""},{"nome":"Relaxamento","preco":60,"duracao_min":30,"descricao":""},{"nome":"Selage","preco":90,"duracao_min":50,"descricao":""}],"produtos":[],"horarios":[{"dia":1,"abre":"10:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":2,"abre":"10:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":3,"abre":"10:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":4,"abre":"10:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":5,"abre":"10:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":6,"abre":"10:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""}],"pagamentos":[],"funcionarios":[],"fotos":[{"arquivo":"fotos/jailton-20261129-01.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-02.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-03.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-04.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-05.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-06.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-07.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-08.jpg","legenda":"Foto do Jailtonbarbershop"}]}</script>
+
+<button class="chat-abrir" id="chat-abrir" type="button" aria-haspopup="dialog" aria-controls="chat-modal">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 9.5 9.5 0 0 1-3.8-.8L3 21l1.8-5.1a8.4 8.4 0 0 1-1-4.4A8.4 8.4 0 0 1 12 3a8.4 8.4 0 0 1 9 8.5Z"/><path d="M8 10h8M8 14h5"/></svg>
+  <span>Agendar pelo chat</span>
+</button>
+<dialog class="chat-modal" id="chat-modal" aria-labelledby="chat-titulo">
+  <header class="chat-topo">
+    <div class="chat-identidade">
+      <div class="chat-avatar" aria-hidden="true">J</div>
+      <div><h2 id="chat-titulo">Agende sem complicação</h2><p><span class="chat-online" aria-hidden="true"></span>Assistente da Jailtonbarbershop</p></div>
+    </div>
+    <button class="chat-fechar" id="chat-fechar" type="button" aria-label="Fechar agendamento pelo chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <div class="chat-mensagens" id="chat-mensagens" role="log" aria-live="polite" aria-relevant="additions"></div>
+  <footer class="chat-rodape">Agendamento online · Seus dados são usados somente para reservar o horário.</footer>
+</dialog>
+<script id="dados" type="application/json">{"telefone":"5512988169073","nome":"Jailtonbarbershop","slug":"jailtonbarbershop","url":"https://kuttenc.github.io/estabelecimentos/jailtonbarbershop","endereco":"R. Hilario Crisólogo De Matos, 523 - Praia de Boiçucanga, São Sebastião - SP, 11618-080","cidade":"","uf":"","cep":"","telefone_publico":"5512988169073","mostra_barbeiro":true,"aceita_agendamento":true,"aviso_publico":"","fundo_sazonal":{"fim":"2026-12-25","inicio":"2026-11-29","arquivo":"fundos/natal-2026.webp"},"atualizado_em":"29/11/2026 às 21:32","servicos":[{"nome":"Barba","preco":40,"duracao_min":60,"descricao":""},{"nome":"Barbeoterapia. Lipeza de pele","preco":90,"duracao_min":60,"descricao":""},{"nome":"Corte","preco":60,"duracao_min":60,"descricao":""},{"nome":"Corte & Barba","preco":80,"duracao_min":60,"descricao":""},{"nome":"Nevou","preco":200,"duracao_min":120,"descricao":""},{"nome":"Relaxamento","preco":60,"duracao_min":30,"descricao":""},{"nome":"Selage","preco":90,"duracao_min":50,"descricao":""}],"produtos":[],"horarios":[{"dia":1,"abre":"11:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":2,"abre":"11:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":3,"abre":"11:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":4,"abre":"11:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":5,"abre":"11:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""},{"dia":6,"abre":"11:00","fecha":"19:00","almoco_inicio":"13:00","almoco_fim":"14:00","intervalo":30,"primeiro":""}],"pagamentos":[],"funcionarios":[],"fotos":[{"arquivo":"fotos/jailton-20261129-01.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-02.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-03.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-04.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-05.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-06.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-07.jpg","legenda":"Foto do Jailtonbarbershop"},{"arquivo":"fotos/jailton-20261129-08.jpg","legenda":"Foto do Jailtonbarbershop"}]}</script>
 <script>
 (function () {
   var d = JSON.parse(document.getElementById('dados').textContent);
@@ -416,6 +471,322 @@ input:focus,select:focus{outline:2px solid #efbd7280;border-color:var(--ouro)}
   };
 
   montarDias();
+
+(function () {
+  var nomeSalao = "Jailtonbarbershop";
+  var zap = "https://wa.me/5512988169073";
+  var modal = document.getElementById('chat-modal');
+  var abrir = document.getElementById('chat-abrir');
+  var fechar = document.getElementById('chat-fechar');
+  var conversa = document.getElementById('chat-mensagens');
+  var estado = { servico: null, profissional: '', dia: '', hora: '' };
+  var busca = 0;
+  var iniciado = false;
+  var finalizado = false;
+  var enviando = false;
+
+  function elemento(tag, classe, texto) {
+    var no = document.createElement(tag);
+    if (classe) no.className = classe;
+    if (texto !== undefined) no.textContent = texto;
+    return no;
+  }
+  function rolar() {
+    setTimeout(function () { conversa.scrollTop = conversa.scrollHeight; }, 0);
+  }
+  function mensagem(texto, cliente) {
+    var linha = elemento('div', 'chat-linha' + (cliente ? ' cliente' : ''));
+    linha.appendChild(elemento('div', 'chat-balao', texto));
+    conversa.appendChild(linha);
+    rolar();
+    return linha;
+  }
+  function opcoes(itens) {
+    var caixa = elemento('div', 'chat-opcoes');
+    itens.forEach(function (item) {
+      var no;
+      if (item.href) {
+        no = elemento('a', 'chat-opcao' + (item.classe ? ' ' + item.classe : ''), item.texto);
+        no.href = item.href;
+        no.target = '_blank';
+        no.rel = 'noopener';
+      } else {
+        no = elemento('button', 'chat-opcao' + (item.classe ? ' ' + item.classe : ''), item.texto);
+        no.type = 'button';
+        no.onclick = function () {
+          var botoes = caixa.getElementsByTagName('button');
+          for (var i = 0; i < botoes.length; i++) botoes[i].disabled = true;
+          item.acao();
+        };
+      }
+      caixa.appendChild(no);
+    });
+    conversa.appendChild(caixa);
+    rolar();
+    return caixa;
+  }
+  function erro(texto) {
+    conversa.appendChild(elemento('div', 'chat-erro', texto));
+    rolar();
+  }
+  function formatarFone(valor) {
+    var n = valor.replace(/\D/g, '').slice(0, 11);
+    if (n.length > 10) return '(' + n.slice(0, 2) + ') ' + n.slice(2, 7) + '-' + n.slice(7);
+    if (n.length > 6) return '(' + n.slice(0, 2) + ') ' + n.slice(2, 6) + '-' + n.slice(6);
+    if (n.length > 2) return '(' + n.slice(0, 2) + ') ' + n.slice(2);
+    return n;
+  }
+  function pedirWhatsapp() {
+    mensagem('Se preferir, fale direto com a equipe pelo WhatsApp.');
+    opcoes([{ texto: 'Abrir WhatsApp', href: zap }]);
+  }
+  function boasVindas() {
+    mensagem('Oi! Sou o assistente da ' + nomeSalao + '. Vamos reservar seu horário sem sair da página?');
+    opcoes([
+      { texto: 'Agendar meu horário', classe: 'principal', acao: function () {
+        mensagem('Quero agendar', true);
+        mostrarServicos();
+      } },
+      { texto: 'Falar no WhatsApp', href: zap }
+    ]);
+  }
+  function mostrarServicos() {
+    if (!api) { mensagem('A agenda online está indisponível agora.'); pedirWhatsapp(); return; }
+    if (!(d.servicos || []).length) {
+      mensagem('Ainda não há serviços publicados. Chame a equipe para reservar seu horário.');
+      pedirWhatsapp();
+      return;
+    }
+    mensagem('Qual serviço você quer?');
+    opcoes((d.servicos || []).map(function (s) {
+      return { texto: s.nome + ' · ' + claro(s.preco) + (s.duracao_min ? ' · ' + s.duracao_min + ' min' : ''), acao: function () {
+        escolherServico(s);
+      } };
+    }));
+  }
+  function escolherServico(servico) {
+    estado.servico = servico;
+    estado.profissional = '';
+    estado.dia = '';
+    estado.hora = '';
+    busca++;
+    mensagem(servico.nome, true);
+    mensagem('Boa! Vamos de ' + servico.nome + '.');
+    mostrarProfissionais();
+  }
+  function mostrarProfissionais() {
+    if (!d.mostra_barbeiro || !(d.funcionarios || []).length) { mostrarDias(); return; }
+    mensagem('Quem você prefere?');
+    var itens = [{ texto: 'Qualquer um', acao: function () {
+      escolherProfissional('', 'Qualquer um');
+    } }];
+    (d.funcionarios || []).forEach(function (f) {
+      itens.push({ texto: f.nome || 'Profissional', acao: function () {
+        escolherProfissional(f.id, f.nome || 'Profissional');
+      } });
+    });
+    opcoes(itens);
+  }
+  function escolherProfissional(id, rotulo) {
+    estado.profissional = id;
+    estado.dia = '';
+    estado.hora = '';
+    busca++;
+    mensagem(rotulo, true);
+    mostrarDias();
+  }
+  function mostrarDias() {
+    var agendaPorProfissional = d.mostra_barbeiro && (d.funcionarios || []).length > 0;
+    var itens = [];
+    dia.forEach(function (iso, i) {
+      var partes = iso.split('-');
+      var data = new Date(Date.UTC(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2])));
+      var n = data.getUTCDay();
+      if (!aberto[n] && !agendaPorProfissional) return;
+      var nomeDia = semana[n];
+      var rotulo = (i === 0 ? 'Hoje' : (i === 1 ? 'Amanhã' : nomeDia)) + ' · ' + nomeDia.slice(0, 3) + ' ' + partes[2] + '/' + partes[1];
+      itens.push({ texto: rotulo, acao: function () {
+        escolherDia(iso, rotulo);
+      } });
+    });
+    if (!itens.length) {
+      mensagem('Este salão ainda não publicou os dias de atendimento.');
+      pedirWhatsapp();
+      return;
+    }
+    mensagem('Agora escolha o dia:');
+    opcoes(itens);
+  }
+  function escolherDia(iso, rotulo) {
+    estado.dia = iso;
+    estado.hora = '';
+    mensagem(rotulo, true);
+    buscarHoras();
+  }
+  function buscarHoras() {
+    var controle = ++busca;
+    var duracao = estado.servico ? estado.servico.duracao_min : 30;
+    var url = api + '?action=estab_vagas&slug=' + encodeURIComponent(d.slug) + '&dia=' + estado.dia +
+      '&duracao=' + duracao + '&profissional=' + encodeURIComponent(estado.profissional);
+    mensagem('Buscando horários livres...');
+    fetch(url).then(function (r) { return r.json(); }).then(function (s) {
+      if (controle !== busca) return;
+      if (!s || (!s.ok && !s.vagas)) throw new Error('indisponivel');
+      if (s.fechado) {
+        mensagem('Não atendemos nesse dia. Quer escolher outro?');
+        opcoes([{ texto: 'Escolher outro dia', acao: function () {
+          mensagem('Escolher outro dia', true);
+          mostrarDias();
+        } }]);
+        return;
+      }
+      if (!s.vagas || !s.vagas.length) {
+        mensagem('Esse dia ficou sem vaga livre. Quer tentar outro?');
+        opcoes([{ texto: 'Ver outros dias', acao: function () {
+          mensagem('Ver outros dias', true);
+          mostrarDias();
+        } }]);
+        return;
+      }
+      mensagem('Encontrei estes horários:');
+      opcoes(s.vagas.map(function (h) {
+        return { texto: h, acao: function () {
+          escolherHora(h);
+        } };
+      }));
+    }).catch(function () {
+      if (controle !== busca) return;
+      mensagem('Não consegui consultar a agenda agora. Tente de novo.');
+      opcoes([{ texto: 'Tentar novamente', acao: function () {
+        mensagem('Tentar novamente', true);
+        buscarHoras();
+      } }]);
+    });
+  }
+  function escolherHora(hora) {
+    estado.hora = hora;
+    mensagem(hora, true);
+    mensagem('Perfeito! Falta só os seus dados para confirmar.');
+    formulario();
+  }
+  function formulario() {
+    var form = elemento('form', 'chat-formulario');
+    var nomeRotulo = elemento('label');
+    nomeRotulo.textContent = 'Seu nome';
+    var nomeInput = elemento('input');
+    nomeInput.type = 'text';
+    nomeInput.maxLength = 60;
+    nomeInput.placeholder = 'Como podemos chamar você?';
+    nomeInput.autocomplete = 'name';
+    nomeInput.required = true;
+    nomeRotulo.appendChild(nomeInput);
+    var foneRotulo = elemento('label');
+    foneRotulo.textContent = 'Seu WhatsApp';
+    var foneInput = elemento('input');
+    foneInput.type = 'tel';
+    foneInput.inputMode = 'numeric';
+    foneInput.maxLength = 15;
+    foneInput.placeholder = '(11) 99999-9999';
+    foneInput.autocomplete = 'tel';
+    foneInput.required = true;
+    foneInput.addEventListener('input', function () { foneInput.value = formatarFone(foneInput.value); });
+    foneRotulo.appendChild(foneInput);
+    var confirmar = elemento('button', '', 'Confirmar agendamento');
+    confirmar.type = 'submit';
+    form.appendChild(nomeRotulo);
+    form.appendChild(foneRotulo);
+    form.appendChild(confirmar);
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      enviar(form, nomeInput, foneInput, confirmar);
+    });
+    conversa.appendChild(form);
+    rolar();
+    nomeInput.focus();
+  }
+  function enviar(form, nomeInput, foneInput, confirmar) {
+    if (enviando || finalizado) return;
+    var nome = nomeInput.value.replace(/\s+/g, ' ').trim();
+    var fone = foneInput.value.replace(/\D/g, '');
+    if (nome.length < 2) { erro('Escreva o seu nome.'); nomeInput.focus(); return; }
+    if (fone.length < 10) { erro('Informe o telefone com DDD.'); foneInput.focus(); return; }
+    if (!api) { erro('A agenda não está ligada agora. Chame no WhatsApp.'); return; }
+    enviando = true;
+    confirmar.disabled = true;
+    confirmar.textContent = 'Confirmando...';
+    mensagem('Confirmar meu horário', true);
+    fetch(api + '?action=estab_marcar', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        slug: d.slug, dia: estado.dia, hora: estado.hora, servico: estado.servico.nome,
+        duracao: estado.servico.duracao_min, profissional: estado.profissional, nome: nome, telefone: fone
+      })
+    }).then(function (r) { return r.json(); }).then(function (s) {
+      if (!s.ok) {
+        enviando = false;
+        confirmar.disabled = false;
+        confirmar.textContent = 'Confirmar agendamento';
+        if (s.erro === 'ocupado') {
+          erro('Alguém pegou esse horário agora. Vou buscar outra opção.');
+          form.parentNode.removeChild(form);
+          estado.hora = '';
+          buscarHoras();
+        } else if (s.erro === 'sem_horario') {
+          erro('Esse horário fechou. Escolha outro dia.');
+          form.parentNode.removeChild(form);
+          mostrarDias();
+        } else {
+          erro('Não consegui confirmar agora. Tente novamente ou chame no WhatsApp.');
+        }
+        return;
+      }
+      enviando = false;
+      finalizado = true;
+      form.parentNode.removeChild(form);
+      mensagem(s.texto || 'Horário confirmado!');
+      mensagem('A barbearia recebeu seu pedido. Obrigado por escolher a ' + nomeSalao + '!');
+      var resumo = elemento('div', 'chat-resumo');
+      resumo.textContent = estado.servico.nome + ' · ' + estado.dia.split('-').reverse().join('/') + ' às ' + estado.hora;
+      conversa.appendChild(resumo);
+      opcoes([
+        { texto: 'Agendar outro horário', acao: reiniciar },
+        { texto: 'Falar no WhatsApp', href: zap }
+      ]);
+    }).catch(function () {
+      enviando = false;
+      confirmar.disabled = false;
+      confirmar.textContent = 'Confirmar agendamento';
+      erro('Sem resposta da agenda. Tente novamente em instantes.');
+    });
+  }
+  function reiniciar() {
+    busca++;
+    estado = { servico: null, profissional: '', dia: '', hora: '' };
+    finalizado = false;
+    enviando = false;
+    limpar(conversa);
+    boasVindas();
+  }
+  function abrirChat() {
+    if (!iniciado) { iniciado = true; boasVindas(); }
+    if (!modal.open) modal.showModal();
+    document.body.classList.add('chat-aberto');
+  }
+  function fecharChat() {
+    if (modal.open) modal.close();
+    document.body.classList.remove('chat-aberto');
+  }
+  abrir.addEventListener('click', abrirChat);
+  fechar.addEventListener('click', fecharChat);
+  modal.addEventListener('close', function () { document.body.classList.remove('chat-aberto'); });
+  modal.addEventListener('click', function (event) {
+    if (event.target !== modal) return;
+    var area = modal.getBoundingClientRect();
+    if (event.clientX < area.left || event.clientX > area.right || event.clientY < area.top || event.clientY > area.bottom) fecharChat();
+  });
+})();
+
 })();
 </script>
 </body>
