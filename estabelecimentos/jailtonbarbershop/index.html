@@ -146,19 +146,18 @@ body.chat-aberto{overflow:hidden}
 
   <section id="cancelar">
     <h2>Cancelar agendamento</h2>
-    <p class="mini">Use o mesmo telefone informado ao marcar. Enviaremos um código de confirmação pelo WhatsApp desse número.</p>
+    <p class="mini">Digite o telefone usado no agendamento, escolha o horário na lista e confirme com o código enviado pelo WhatsApp.</p>
     <div class="opcoes" style="align-items:flex-end">
       <label style="flex:1;min-width:180px"><span class="rotulo">Telefone do agendamento</span>
         <input id="cancelar-telefone" type="tel" inputmode="numeric" maxlength="17" placeholder="(11) 99999-9999" autocomplete="tel">
       </label>
-      <label style="flex:1;min-width:150px"><span class="rotulo">Data</span>
-        <input id="cancelar-dia" type="date">
-      </label>
-      <label style="flex:1;min-width:130px"><span class="rotulo">Horário</span>
-        <input id="cancelar-hora" type="time">
-      </label>
+      <button class="gravar secundario" id="cancelar-buscar" type="button">Buscar agendamentos</button>
     </div>
-    <button class="gravar secundario" id="cancelar-solicitar" type="button">Enviar código pelo WhatsApp</button>
+    <div id="cancelar-lista" hidden>
+      <span class="rotulo">Selecione o agendamento</span>
+      <div class="opcoes" id="cancelar-agendamentos"></div>
+    </div>
+    <button class="gravar secundario" id="cancelar-solicitar" type="button" disabled>Enviar código pelo WhatsApp</button>
     <div class="aviso" id="cancelar-aviso" aria-live="polite"></div>
     <div id="cancelar-codigo-passo" hidden>
       <label><span class="rotulo">Código de seis números</span>
@@ -213,7 +212,7 @@ body.chat-aberto{overflow:hidden}
 <script>
 (function () {
   var d = JSON.parse(document.getElementById('dados').textContent);
-  var api = "https://ggufcvrwctieacvbbwim.supabase.co/functions/v1/peixeiro";
+  var api = "https://rhbjyuymmsqrqqnlfrex.supabase.co/functions/v1/peixeiro";
   var agoraBrasilia = new Date(Date.now() + 10800000);
   var dia = [];
   for (var i = 0; i < 14; i++) {
@@ -396,12 +395,14 @@ body.chat-aberto{overflow:hidden}
   };
 
   var cancelarTelefone = el('cancelar-telefone');
+  var cancelarSelecionado = null;
   cancelarTelefone.addEventListener('input', function () {
     var n = cancelarTelefone.value.replace(/\D/g, '').slice(0, 11);
     if (n.length > 10) cancelarTelefone.value = '(' + n.slice(0, 2) + ') ' + n.slice(2, 7) + '-' + n.slice(7);
     else if (n.length > 6) cancelarTelefone.value = '(' + n.slice(0, 2) + ') ' + n.slice(2, 6) + '-' + n.slice(6);
     else if (n.length > 2) cancelarTelefone.value = '(' + n.slice(0, 2) + ') ' + n.slice(2);
     else cancelarTelefone.value = n;
+    limparSelecaoCancelamento();
   });
   el('cancelar-codigo').addEventListener('input', function () {
     el('cancelar-codigo').value = el('cancelar-codigo').value.replace(/\D/g, '').slice(0, 6);
@@ -413,23 +414,93 @@ body.chat-aberto{overflow:hidden}
       body: JSON.stringify(Object.assign({ action: acao, slug: d.slug }, dados))
     }).then(function (r) {
       return r.json().then(function (s) {
-        if (!r.ok) throw new Error(s.erro || 'indisponivel');
+        if (!r.ok || !s.ok) {
+          var erro = new Error(s.erro || 'indisponivel');
+          erro.texto = s.texto || '';
+          throw erro;
+        }
         return s;
       });
     });
   }
+  function limparSelecaoCancelamento() {
+    cancelarSelecionado = null;
+    el('cancelar-lista').hidden = true;
+    el('cancelar-agendamentos').textContent = '';
+    el('cancelar-solicitar').disabled = true;
+    el('cancelar-codigo-passo').hidden = true;
+    el('cancelar-codigo').value = '';
+  }
+  function rotuloAgendamento(a) {
+    var dia = String(a.dia || '').split('-').reverse().join('/');
+    return dia + ' às ' + String(a.hora || '') + (a.servico ? ' — ' + a.servico : '');
+  }
+  function mostrarAgendamentos(lista) {
+    var caixa = el('cancelar-agendamentos');
+    caixa.textContent = '';
+    lista.forEach(function (a) {
+      var botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'op';
+      botao.setAttribute('aria-pressed', 'false');
+      botao.textContent = rotuloAgendamento(a);
+      botao.onclick = function () {
+        cancelarSelecionado = a;
+        Array.prototype.forEach.call(caixa.children, function (filho) {
+          var ativo = filho === botao;
+          filho.className = ativo ? 'op ativo' : 'op';
+          filho.setAttribute('aria-pressed', ativo ? 'true' : 'false');
+        });
+        el('cancelar-solicitar').disabled = false;
+        el('cancelar-codigo-passo').hidden = true;
+        el('cancelar-codigo').value = '';
+        el('cancelar-aviso').className = 'aviso';
+        el('cancelar-aviso').textContent = 'Selecionado: ' + rotuloAgendamento(a) + '. Agora envie o código.';
+      };
+      caixa.appendChild(botao);
+    });
+    el('cancelar-lista').hidden = lista.length === 0;
+  }
   function dadosCancelamento() {
     return {
       telefone: cancelarTelefone.value.replace(/\D/g, ''),
-      dia: el('cancelar-dia').value,
-      hora: el('cancelar-hora').value
+      agendamento_id: cancelarSelecionado ? cancelarSelecionado.id : 0
     };
   }
+  el('cancelar-buscar').onclick = function () {
+    var telefone = cancelarTelefone.value.replace(/\D/g, '');
+    if (telefone.length < 10) {
+      el('cancelar-aviso').className = 'aviso erro';
+      el('cancelar-aviso').textContent = 'Digite o telefone com DDD usado no agendamento.';
+      return;
+    }
+    if (!api) {
+      el('cancelar-aviso').className = 'aviso erro';
+      el('cancelar-aviso').textContent = 'O cancelamento está indisponível agora. Tente novamente.';
+      return;
+    }
+    limparSelecaoCancelamento();
+    el('cancelar-buscar').disabled = true;
+    el('cancelar-aviso').className = 'aviso';
+    el('cancelar-aviso').textContent = 'Buscando seus agendamentos...';
+    enviarAcaoCancelamento('estab_agendamentos', { telefone: telefone }).then(function (s) {
+      mostrarAgendamentos(s.agendamentos || []);
+      el('cancelar-aviso').className = (s.agendamentos || []).length ? 'aviso ok' : 'aviso erro';
+      el('cancelar-aviso').textContent = (s.agendamentos || []).length
+        ? 'Escolha o agendamento que deseja cancelar.'
+        : 'Não encontramos agendamentos futuros para este telefone.';
+    }).catch(function (e) {
+      el('cancelar-aviso').className = 'aviso erro';
+      el('cancelar-aviso').textContent = e.texto || (e.message === 'devagar'
+        ? 'Muitas buscas. Aguarde um minuto e tente novamente.'
+        : 'Não foi possível buscar agora. Tente novamente em instantes.');
+    }).finally(function () { el('cancelar-buscar').disabled = false; });
+  };
   el('cancelar-solicitar').onclick = function () {
     var dados = dadosCancelamento();
-    if (dados.telefone.length < 10 || !dados.dia || !dados.hora) {
+    if (dados.telefone.length < 10 || !cancelarSelecionado) {
       el('cancelar-aviso').className = 'aviso erro';
-      el('cancelar-aviso').textContent = 'Preencha o telefone usado no agendamento, a data e o horário.';
+      el('cancelar-aviso').textContent = 'Busque o telefone e selecione um agendamento.';
       return;
     }
     if (!api) {
@@ -441,17 +512,25 @@ body.chat-aberto{overflow:hidden}
     el('cancelar-aviso').className = 'aviso';
     enviarAcaoCancelamento('estab_cancelar_solicitar', dados).then(function (s) {
       el('cancelar-aviso').className = 'aviso ok';
-      el('cancelar-aviso').textContent = s.texto || 'Se encontramos seu horário, enviamos um código pelo WhatsApp.';
+      el('cancelar-aviso').textContent = s.texto || 'Código enviado pelo WhatsApp. Confira as mensagens arquivadas.';
       el('cancelar-codigo-passo').hidden = false;
       el('cancelar-codigo').focus();
-    }).catch(function () {
+    }).catch(function (e) {
+      el('cancelar-codigo-passo').hidden = true;
       el('cancelar-aviso').className = 'aviso erro';
-      el('cancelar-aviso').textContent = 'Não foi possível solicitar agora. Tente novamente em instantes.';
-    }).finally(function () { el('cancelar-solicitar').disabled = false; });
+      el('cancelar-aviso').textContent = e.texto || (e.message === 'devagar'
+        ? 'Muitas tentativas. Aguarde um minuto antes de tentar novamente.'
+        : 'Não foi possível solicitar agora. Tente novamente em instantes.');
+    }).finally(function () { el('cancelar-solicitar').disabled = !cancelarSelecionado; });
   };
   el('cancelar-confirmar').onclick = function () {
     var dados = dadosCancelamento();
     dados.codigo = el('cancelar-codigo').value;
+    if (!cancelarSelecionado) {
+      el('cancelar-aviso').className = 'aviso erro';
+      el('cancelar-aviso').textContent = 'Selecione novamente o agendamento.';
+      return;
+    }
     if (dados.codigo.length !== 6) {
       el('cancelar-aviso').className = 'aviso erro';
       el('cancelar-aviso').textContent = 'Digite o código de seis números recebido no WhatsApp.';
@@ -461,13 +540,12 @@ body.chat-aberto{overflow:hidden}
     enviarAcaoCancelamento('estab_cancelar_confirmar', dados).then(function (s) {
       el('cancelar-aviso').className = 'aviso ok';
       el('cancelar-aviso').textContent = s.texto || 'Cancelamento confirmado.';
-      el('cancelar-codigo-passo').hidden = true;
-      el('cancelar-codigo').value = '';
+      limparSelecaoCancelamento();
     }).catch(function (e) {
       el('cancelar-aviso').className = 'aviso erro';
-      el('cancelar-aviso').textContent = e.message === 'devagar'
+      el('cancelar-aviso').textContent = e.texto || (e.message === 'devagar'
         ? 'Muitas tentativas. Aguarde um minuto antes de tentar novamente.'
-        : 'Código não validado. Confira os dados, solicite um novo código e tente novamente.';
+        : 'Código não validado. Confira os dados, solicite um novo código e tente novamente.');
     }).finally(function () { el('cancelar-confirmar').disabled = false; });
   };
 
